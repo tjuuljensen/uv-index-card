@@ -26,7 +26,7 @@
 - Compact layout now uses a native Home Assistant card-like text/value layout with the pyramid on the right.
 - Pyramid rendering preserves the fixed SVG aspect ratio and full UV index threshold granularity.
 - README now documents layouts, editor usage, installation, language support, and development workflow.
-- Repository metadata and GitHub Actions workflows have been updated for current fork maintenance and HACS-oriented validation.
+- Updated repository metadata and GitHub Actions to validate the dashboard plugin for Marketplace.
 
 ### Fixed
 
