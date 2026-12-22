@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.1 (unreleased)
+
+### Added
+
+- Added Russian (`ru`) and Ukrainian (`uk`) translations by [@TheLightTwist](https://github.com/TheLightTwist) in [#4](https://github.com/tjuuljensen/uv-index-card/pull/4).
+
 ## 1.3.0 - 2026-12-22
 
 ### Added

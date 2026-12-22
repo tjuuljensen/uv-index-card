@@ -165,9 +165,11 @@ The icon layout hides text by default. When switching layouts in the visual edit
 | Polish | `pl` | [@madkrystiank](https://github.com/madkrystiank) |
 | Portuguese | `pt` | [@ViPeR5000](https://github.com/viper5000) |
 | Brazilian Portuguese | `pt-BR` | [@hudsonbrendon](https://github.com/hudsonbrendon) |
+| Russian | `ru` | [@TheLightTwist](https://github.com/TheLightTwist) |
 | Slovak | `sk` | [@milandzuris](https://github.com/milandzuris) |
 | Slovenian | `sl` | [@palfyz](https://github.com/palfyz) |
 | Swedish | `sv` | [@el97](https://github.com/el97) |
+| Ukrainian | `uk` | [@TheLightTwist](https://github.com/TheLightTwist) |
 
 ## Development
 

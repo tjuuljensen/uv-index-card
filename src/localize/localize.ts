@@ -14,9 +14,11 @@ import * as nl from './languages/nl.json';
 import * as pl from './languages/pl.json';
 import * as pt from './languages/pt.json';
 import * as ptBr from './languages/pt-BR.json';
+import * as ru from './languages/ru.json';
 import * as sk from './languages/sk.json';
 import * as sl from './languages/sl.json';
 import * as sv from './languages/sv.json';
+import * as uk from './languages/uk.json';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const languages: any = {
@@ -36,9 +38,11 @@ const languages: any = {
   pl: pl,
   pt: pt,
   'pt-BR': ptBr,
+  ru: ru,
   sk: sk,
   sl: sl,
   sv: sv,
+  uk: uk,
 };
 
 export const CARD_LANGUAGES = Object.keys(languages).sort((left, right) =>
