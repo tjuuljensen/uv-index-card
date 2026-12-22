@@ -18,23 +18,7 @@ A custom Lovelace card for Home Assistant that renders the current UV index as a
 - Tap, hold, and double-tap action support.
 - Extended translation coverage from upstream community PRs.
 
-## Screenshots
-
-### Full Layout
-
-![Full layout](docs/images/uv-index-card.png)
-
-### Compact Layout
-
-![Compact layout](docs/images/uv-index-card-compact.png)
-
-### Icon Layout
-
-![Icon layout](docs/images/uv-index-card-icon.png)
-
-### Visual Editor
-
-![Visual editor](docs/images/uv-index-card-editor.png)
+[Compare layouts and YAML examples](#screenshots)
 
 ## Installation
 
@@ -64,14 +48,37 @@ type: module
 
 ## Quick Start
 
+Replace `sensor.openuv_current_uv_index` in the examples with your UV index sensor.
+
 ### Minimal Configuration
+
+The default full layout has no title. It centers the pyramid beside the index and risk.
+
+![Full layout without a title showing a UV index of 1.2 and low risk](docs/images/uv-index-card.png)
 
 ```yaml
 type: custom:uv-index-card
-entity: sensor.weather_station_uv
+entity: sensor.openuv_current_uv_index
 ```
 
-### Compact Example
+## Screenshots
+
+These four dashboard examples show the same UV reading of 11.3 (Extreme).
+
+### Full Layout with a Title
+
+![Full card with a UV Index title and labeled index and risk readings beside the pyramid](docs/images/uv-index-card-full-named.png)
+
+```yaml
+type: custom:uv-index-card
+entity: sensor.openuv_current_uv_index
+layout: full
+name: UV Index
+```
+
+### Compact Layout
+
+![Compact card with the name, reading and risk on the left and the pyramid on the right](docs/images/uv-index-card-compact.png)
 
 ```yaml
 type: custom:uv-index-card
@@ -84,17 +91,35 @@ show_index: true
 show_risk: true
 ```
 
-### Icon Example
+### Icon with Text
+
+![Name, UV reading and risk centered together with a small pyramid](docs/images/uv-index-card-icon.png)
 
 ```yaml
 type: custom:uv-index-card
 entity: sensor.openuv_current_uv_index
 layout: icon
-name: UV
+name: UV Index
 show_name: true
 show_index: true
-show_risk: false
+show_risk: true
 ```
+
+### Icon without Text
+
+![A centered UV pyramid with no text](docs/images/uv-index-card-icon-no-text.png)
+
+```yaml
+type: custom:uv-index-card
+entity: sensor.openuv_current_uv_index
+layout: icon
+```
+
+The icon layout hides text by default. When switching layouts in the visual editor, turn off **Show name**, **Show index** and **Show risk** if they are still enabled.
+
+### Visual Editor
+
+![Visual editor with layout and visibility controls and a live card preview](docs/images/uv-index-card-editor.png)
 
 ## Configuration
 
@@ -102,7 +127,7 @@ show_risk: false
 | --- | --- | --- | --- | --- |
 | `type` | string | Yes |  | Must be `custom:uv-index-card` |
 | `entity` | string | Yes |  | UV index entity to render |
-| `name` | string | No | `UV Index` | Card title or label |
+| `name` | string | No | None in `full`, `UV Index` otherwise | Optional full card header or inline label |
 | `language` | string | No | Home Assistant language | Force a translation code |
 | `layout` | string | No | `full` | One of `full`, `compact`, `icon` |
 | `show_name` | boolean | No | `true` for `full` and `compact`, `false` for `icon` | Show the configured name |
@@ -115,9 +140,9 @@ show_risk: false
 
 ### Layout Notes
 
-- `full` uses a card header and shows the pyramid beside the text content.
-- `compact` keeps the content denser and works better in horizontal or stacked layouts.
-- `icon` prioritizes the pyramid and can optionally include short text.
+- `full` centers the pyramid and readings together. Leave Name empty to omit the header. Set `name: UV Index` to keep the previous default title, or use a location such as `Garden`. Set `show_name: false` to hide a configured title.
+- `compact` keeps the text on the left and the pyramid on the right with 16px padding.
+- `icon` centers the pyramid alone by default. Optional text stays next to the pyramid as a centered group.
 - If the entity state is `unknown`, `unavailable`, empty, or non-numeric, the card stays visible and renders `N/A`.
 
 ## Supported Languages

@@ -49,7 +49,6 @@ export class UVIndexCard extends LitElement {
 
   public static getStubConfig(): Record<string, unknown> {
     return {
-      name: 'UV Index',
       layout: 'full',
       show_name: true,
       show_index: true,
@@ -72,7 +71,6 @@ export class UVIndexCard extends LitElement {
     }
 
     this.config = {
-      name: 'UV Index',
       layout: 'full',
       decimals: 1,
       show_warning: false,
@@ -155,12 +153,12 @@ export class UVIndexCard extends LitElement {
   }
 
   private _renderCard(content: TemplateResult, layout: UVIndexCardLayout): TemplateResult {
-    const showHeader = layout === 'full' && this.config.show_name !== false;
+    const header = layout === 'full' && this._showNameForLayout(layout) ? this.config.name?.trim() : undefined;
 
     return html`
       <ha-card
         class=${`layout-${layout}`}
-        .header=${showHeader ? this.config.name : undefined}
+        .header=${header || undefined}
         @action=${this._handleAction}
         .actionHandler=${actionHandler({
           hasHold: hasAction(this.config.hold_action),
@@ -180,9 +178,9 @@ export class UVIndexCard extends LitElement {
     const showRisk = this._showRiskForLayout('full');
 
     return html`
-      <div class="full-card">
+      <div class="full-card card-content">
         <div class="full-pyramid">${this._renderPyramid(uvIndex)}</div>
-        <div class="full-content">
+        <div class="full-content" ?hidden=${!showIndex && !showRisk}>
           ${showIndex
             ? html`
                 <div class="full-row">
@@ -230,7 +228,7 @@ export class UVIndexCard extends LitElement {
     const showText = showName || showIndex || showRisk;
 
     return html`
-      <div class=${`icon-card ${showText ? 'has-icon-text' : ''}`}>
+      <div class="icon-card">
         ${showText
           ? html`
               <div class="icon-content">
@@ -398,11 +396,10 @@ export class UVIndexCard extends LitElement {
 
       .full-card {
         box-sizing: border-box;
-        display: grid;
-        grid-template-columns: minmax(84px, 45%) minmax(0, 1fr);
-        gap: 12px;
+        display: flex;
+        justify-content: center;
+        gap: 24px;
         align-items: center;
-        padding: 12px;
       }
 
       .full-pyramid,
@@ -413,11 +410,13 @@ export class UVIndexCard extends LitElement {
       }
 
       .full-pyramid {
-        justify-content: center;
+        flex: 0 1 var(--uv-index-card-pyramid-size, 120px);
       }
 
       .full-content {
-        min-width: 0;
+        flex: 0 0 auto;
+        max-width: 50%;
+        overflow-wrap: anywhere;
         line-height: 1.45;
       }
 
@@ -493,21 +492,15 @@ export class UVIndexCard extends LitElement {
         box-sizing: border-box;
         min-height: 80px;
         padding: 8px;
-        display: grid;
-        grid-template-columns: minmax(48px, 1fr);
-        gap: 0;
+        display: flex;
         align-items: center;
         justify-content: center;
-      }
-
-      .icon-card.has-icon-text {
-        grid-template-columns: minmax(0, max-content) minmax(48px, 1fr);
         gap: 8px;
       }
 
       .icon-content {
-        min-width: 0;
-        max-width: 96px;
+        flex: 0 0 auto;
+        max-width: min(96px, 60%);
         overflow: hidden;
       }
 
@@ -530,6 +523,8 @@ export class UVIndexCard extends LitElement {
         line-height: 22px;
         letter-spacing: 0;
         white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
 
       .icon-risk {
@@ -544,6 +539,7 @@ export class UVIndexCard extends LitElement {
       }
 
       .icon-pyramid {
+        flex: 0 1 var(--uv-index-card-pyramid-size, 64px);
         min-width: 0;
         display: flex;
         align-items: center;

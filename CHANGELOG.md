@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.3.0 - 2026-12-22
 
 ### Added
 
@@ -8,12 +8,15 @@
 - Added `show_name`, `show_index`, and `show_risk` options for controlling visible text elements.
 - Added `decimals` option for UV index formatting, clamped from 0 to 3 decimal places.
 - Added Lovelace editor controls for layout, decimals, and text visibility options.
-- Added Catalan, Spanish, Finnish, Hebrew, Norwegian, Polish, Brazilian Portuguese, Slovak, and Slovenian translations from outstanding upstream PRs.
+- Added Danish and incorporated Catalan, Spanish, Finnish, Hebrew, Norwegian, Polish, Brazilian Portuguese, Slovak, and Slovenian translations from outstanding upstream PRs.
 - Added layout screenshots and editor screenshots for the README.
 
 ### Changed
 
 - Refactored card rendering into clear TypeScript methods for full, compact, icon, pyramid, risk, and formatting behavior.
+- Centered the pyramid and optional text together in the icon layout with an 8px gap.
+- Centered the pyramid and visible readings in the full layout with a 24px gap. Hiding both readings centers the pyramid alone.
+- The full layout now shows a header only for a nonblank name. Set `name: UV Index` to restore the previous default title.
 - Compact layout now uses a native Home Assistant card-like text/value layout with the pyramid on the right.
 - Pyramid rendering preserves the fixed SVG aspect ratio and full UV index threshold granularity.
 - README now documents layouts, editor usage, installation, language support, and development workflow.
